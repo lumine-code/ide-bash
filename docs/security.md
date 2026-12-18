@@ -2,7 +2,7 @@ The adapter uses the official Bash server with narrowly scoped dependency fixes.
 
 ## Dependency fixes
 
-EditorConfig 3.0.2 selects minimatch 10, which is affected by [glob-pattern preprocessing denial of service](https://github.com/advisories/GHSA-g3hv-75wg-m249). A scoped override selects minimatch 11.0.13 for EditorConfig.
+EditorConfig 3.0.2 selects minimatch 10, which is affected by [glob-pattern preprocessing denial of service](https://github.com/advisories/GHSA-g3hv-75wg-m249). A scoped override selects minimatch 11.0.18 for EditorConfig.
 
 EditorConfig uses the supported escape function and Minimatch matching class. Node tests cover shell extension patterns, nested paths, dotfiles and escaped project paths; the live-server suite checks the Bash language features and formatting path.
 

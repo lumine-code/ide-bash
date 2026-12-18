@@ -57,7 +57,7 @@
   },
   "overrides": {
     "editorconfig@3.0.2": {
-      "minimatch": "11.0.13"
+      "minimatch": "11.0.18"
     }
   },
   "configSchema": {
