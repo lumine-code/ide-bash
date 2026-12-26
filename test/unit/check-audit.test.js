@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const test = require("node:test");
-const { checkAudit } = require("./check-audit");
+const { checkAudit } = require("../../script/check-audit");
 
 const withdrawnUrl = "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm";
 
@@ -100,7 +100,7 @@ test("fails closed on network and malformed audit reports", () => {
 });
 
 test("the command fails for high advisories, invalid JSON and network errors", () => {
-  const script = path.join(__dirname, "check-audit.js");
+  const script = path.resolve(__dirname, "../../script/check-audit.js");
   const run = (input) =>
     spawnSync(process.execPath, [script], { input, encoding: "utf8", windowsHide: true });
   const clean = run(JSON.stringify(report()));

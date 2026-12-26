@@ -4,7 +4,7 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { createRequire } = require("node:module");
-const { compileServer } = require("../lib/build-server");
+const { compileServer } = require("../../lib/build-server");
 
 async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "bash-server-build-"));

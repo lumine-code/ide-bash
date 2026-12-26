@@ -36,13 +36,11 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit
-      - name: Test dependency audit policy
-        run: node --test script/check-audit.test.js
-      - name: Test pinned server preparation
-        run: node --test script/build-server.test.js
+      - name: Test dependency audit policy and server preparation
+        run: npm run test:unit
       - name: Audit dependencies
         # The lockfile audit is platform-independent; one matrix copy is enough.
-        if: matrix.os == 'macos-latest'
+        if: matrix.os == 'ubuntu-latest'
         shell: bash
         run: |
           set +e
@@ -70,8 +68,6 @@ jobs:
     name: Lumine integration specs
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      LUMINE_JASMINE_REPORTER: list
     steps:
       - uses: actions/checkout@v7
         with:
@@ -106,7 +102,7 @@ jobs:
       - name: Rebuild native modules for Electron
         working-directory: lumine
         run: npm run build
-      - name: Run the Jasmine spec suite
+      - name: Run the editor integration tests
         working-directory: lumine
         timeout-minutes: 20
-        run: xvfb-run --auto-servernum npm start -- --test ../ide-bash/spec
+        run: xvfb-run --auto-servernum node script/test-renderer.js ../ide-bash/test/integration
