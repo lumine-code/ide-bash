@@ -403,10 +403,7 @@ describe("ide-bash shared server resolution", () => {
         adapter.resolveServer(serverContext({ rootPath: specDirectory, getManagedServer })),
         { message: "The managed installation is corrupt." },
       );
-      assert.deepEqual(
-        getManagedServer.mock.calls.map((call) => call.arguments),
-        [[]],
-      );
+      assert.deepEqual(globalThis.callArgs(getManagedServer), [[]]);
     });
   });
 
